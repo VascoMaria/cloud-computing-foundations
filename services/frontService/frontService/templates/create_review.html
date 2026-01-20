@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Review</title>
+</head>
+<body>
+    <h2>Create Review</h2>
+    <form action="/review/create" method="POST">
+        <label for="id">ID:</label><br>
+        <input type="text" id="id" name="id"><br>
+        
+        <label for="title">Title:</label><br>
+        <input type="text" id="title" name="title"><br>
+        
+        <label for="price">Price:</label><br>
+        <input type="text" id="price" name="price"><br>
+        
+        <label for="userId">User ID:</label><br>
+        <input type="text" id="userId" name="userId"><br>
+        
+        <label for="profileName">Profile Name:</label><br>
+        <input type="text" id="profileName" name="profileName"><br>
+        
+        <label for="reviewHelpfulness">Review Helpfulness:</label><br>
+        <input type="text" id="reviewHelpfulness" name="reviewHelpfulness"><br>
+        
+        <label for="score">Score:</label><br>
+        <input type="text" id="score" name="score"><br>
+        
+        
+        <label for="reviewSummary">Review Summary:</label><br>
+        <input type="text" id="reviewSummary" name="reviewSummary"><br>
+        
+        <label for="reviewText">Review Text:</label><br>
+        <textarea id="reviewText" name="reviewText"></textarea><br>
+        
+        <input type="submit" value="Submit Review">
+    </form>
+</body>
+</html>

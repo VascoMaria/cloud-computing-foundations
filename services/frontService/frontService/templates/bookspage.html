@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }}</title>
+</head>
+<body>
+    <h1>{{ book.title }}</h1>
+    <p><strong>Description:</strong> {{ book.description }}</p>
+    <p><strong>Authors:</strong> {{ authors }}</p>  <!-- Imprime a string de autores limpa -->
+    <img src="{{ book.image }}" alt="{{ book.title }}">
+    <p><strong>Preview Link:</strong> <a href="{{ book.previewLink }}">{{ book.previewLink }}</a></p>
+    <p><strong>Publisher:</strong> {{ book.publisher }}</p>
+    <p><strong>Publisher Date:</strong> {{ book.publisherDate }}</p>
+    <p><strong>Info Link:</strong> <a href="{{ book.infoLink }}">{{ book.infoLink }}</a></p>
+    <p><strong>Categories:</strong> {{ book.categories }}</p>
+    <p><strong>Ratings Count:</strong> {{ book.ratingsCount }}</p>
+</body>
+</html>

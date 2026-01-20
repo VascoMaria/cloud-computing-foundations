@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose -f docker-compose.yaml convert
+    kompose.version: 1.32.0 (765fde254)
+  labels:
+    io.kompose.service: usermanagement
+  name: usermanagement
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: usermanagement
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose -f docker-compose.yaml convert
+        kompose.version: 1.32.0 (765fde254)
+      labels:
+        io.kompose.network/cloudcomputing-microservices: "true"
+        io.kompose.service: usermanagement
+    spec:
+      containers:
+        - env:
+            - name: FRONTSERVICE_HOST
+              value: frontservice
+            - name: USERMANAGEMENT_HOST
+              value: usermanagement
+            - name: API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: bigsecret
+                  key: API_TOKEN
+          image: vascolas18/cloud_computing:usermanagement-v1
+          name: usermanagement
+          ports:
+            - containerPort: 50053
+              protocol: TCP
+            - containerPort: 10000
+              protocol: TCP
+      restartPolicy: Always

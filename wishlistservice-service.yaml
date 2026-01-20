@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kompose.cmd: kompose -f docker-compose.yaml convert
+    kompose.version: 1.32.0 (765fde254)
+  labels:
+    io.kompose.service: wishlistservice
+  name: wishlistservice
+spec:
+  ports:
+    - name: "50054"
+      port: 50054
+      targetPort: 50054
+  selector:
+    io.kompose.service: wishlistservice
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wishlistservice-prometheus
+spec:
+  ports:
+    - name: metrics
+      port: 10000
+      targetPort: 10000
+  selector:
+    io.kompose.service: wishlistservice

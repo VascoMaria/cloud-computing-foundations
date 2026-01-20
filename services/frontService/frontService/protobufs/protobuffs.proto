@@ -1,0 +1,206 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+message Timestamp {
+    google.protobuf.Timestamp timestamp = 1;
+}
+
+message Categories {
+    repeated Category category = 1;
+}
+
+message Category {
+    string category = 1;
+}
+
+
+message Authors {
+    repeated string author = 1;
+}
+
+message Book {
+    string title = 1;
+    string description = 2;
+    repeated string authors = 3;
+    string image = 4;
+    string previewLink = 5;
+    string publisher = 6;
+    string publisherDate = 7;
+    string infoLink = 8;
+    string categories = 9;
+    float ratingsCount = 10;
+}
+
+message Review {
+    int32 id = 1;
+    string title = 2;
+    float price = 3;
+    string userId = 4; 
+    string profileName = 5; 
+    string reviewhelpfulness = 6; 
+    float score = 7;
+    string time = 8;
+    string review_summary = 9;
+    string reviewText = 10;         
+}
+
+message BooksRequest {}
+
+message BooksResponse {
+    repeated Book book = 1;
+}
+
+message CreateBookResponse{
+    string msg = 1;
+}
+
+message BookRequest {
+    string title = 1;
+}
+
+message DeleteBookRequest {
+    string title = 1;
+}
+
+message DeleteBookResponse {
+    string message = 1;
+}
+
+message RandomBooksRequest {
+    int32 count = 1;
+}
+
+
+message MultipleBooksTitlesResponse {
+    repeated BookRequest title = 1;
+}
+
+service BookService {
+    rpc GetBook (BookRequest) returns (Book);
+    rpc CreateBook (Book) returns (CreateBookResponse);
+    rpc UpdateBook (Book) returns (CreateBookResponse);
+    rpc DeleteBook (Book) returns (CreateBookResponse);
+    rpc GetBooksByCategory (Category) returns (MultipleBooksTitlesResponse);
+    rpc GetBooksByRandom (RandomBooksRequest) returns (MultipleBooksTitlesResponse);
+}
+
+service ReviewService {
+    rpc GetReview (Review) returns (Review);
+    rpc CreateReview (Review) returns (ReviewResponse);
+    rpc UpdateReview (Review) returns (ReviewResponse);
+    rpc DeleteReview (Review) returns (ReviewResponse);
+}
+
+message ReviewResponse{
+    string msg = 1;
+}
+message ReviewsRequest {}
+
+message ReviewsResponse {
+    repeated Review reviews = 1;
+}
+
+message ReviewRequest {
+    string userId = 1;
+    string title = 2;
+}
+
+
+message DeleteReviewRequest {
+    int32 id = 1;
+}
+
+message DeleteReviewResponse {
+    string message = 1;
+}
+
+
+service WishlistService {
+    rpc AddToWishlist (AddToWishlistRequest) returns (WishlistResponse);
+    rpc GetWishlistByUser (GetWishlistByUserRequest) returns (WishlistResponse);
+    rpc RemoveFromWishlist (RemoveFromWishlistRequest) returns (WishlistResponse);
+}
+
+message WishlistResponse {
+    string message = 1;
+}
+
+message AddToWishlistRequest {
+    string user_id = 1;
+    string book = 2;
+}
+
+message GetWishlistByUserRequest {
+    string user_id = 1;
+}
+
+message RemoveFromWishlistRequest {
+    string user_id = 1;
+    string book_id = 2;
+}
+
+message WishlistItem {
+    int32 book_id = 1;
+}
+
+
+message RecommendationRequest {
+    string userid = 1;
+}
+
+service Recommendations {
+    rpc GetRecommendations (RecommendationRequest) returns (BooksResponse);
+}
+
+message User {
+    string id = 1;
+    string email = 2;
+    string nickname = 3;
+    string password = 4;     
+}
+
+message Users {
+    repeated User users = 1;
+}
+
+service UserManagement {
+  rpc GetUser(GetUserRequest) returns (User);
+  rpc CreateUser(User) returns (CreateUserResponse);
+  rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
+}
+
+message GetUserRequest {
+  string user_id = 1;
+}
+
+message CreateUserRequest {
+  User user = 1;
+}
+
+message CreateUserResponse {
+  User user = 1;
+  string msg = 2;
+}
+
+
+message DeleteUserRequest {
+  string user_id = 1;
+}
+
+
+message DeleteUserResponse {
+  // Success flag
+  bool success = 1;
+}
+
+message UpdateUserRequest {
+  // Updated user object
+  User user = 1;
+}
+
+message UpdateUserResponse {
+  // Success flag
+  bool success = 1;
+}

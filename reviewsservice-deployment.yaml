@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose -f docker-compose.yaml convert
+    kompose.version: 1.32.0 (765fde254)
+  labels:
+    io.kompose.service: reviewsservice
+  name: reviewsservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: reviewsservice
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose -f docker-compose.yaml convert
+        kompose.version: 1.32.0 (765fde254)
+      labels:
+        io.kompose.network/cloudcomputing-microservices: "true"
+        io.kompose.service: reviewsservice
+    spec:
+      containers:
+        - env:
+            - name: BOOKSSERVICE_HOST
+              value: booksservice
+            - name: FRONTSERVICE_HOST
+              value: frontservice
+            - name: API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: bigsecret
+                  key: API_TOKEN
+          image: vascolas18/cloud_computing:reviewsservice-v6
+          name: reviewsservice
+          ports:
+            - containerPort: 50052
+              protocol: TCP
+            - containerPort: 10000
+              protocol: TCP
+      restartPolicy: Always

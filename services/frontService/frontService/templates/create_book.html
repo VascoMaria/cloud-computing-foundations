@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Novo Livro</title>
+</head>
+<body>
+    <h2>Criar Novo Livro</h2>
+    <form action="/create" method="post">
+        <label for="title">Título:</label><br>
+        <input type="text" id="title" name="title"><br>
+        
+        <label for="description">Descrição:</label><br>
+        <textarea id="description" name="description"></textarea><br>
+        
+        <label for="authors">Autores:</label><br>
+        <input type="text" id="authors" name="authors"><br>
+        
+        <label for="image">Imagem:</label><br>
+        <input type="text" id="image" name="image"><br>
+        
+        <label for="previewLink">Link de Pré-visualização:</label><br>
+        <input type="text" id="previewLink" name="previewLink"><br>
+        
+        <label for="publisher">Editora:</label><br>
+        <input type="text" id="publisher" name="publisher"><br>
+        
+        <label for="publisherDate">Data da Publicação:</label><br>
+        <input type="text" id="publisherDate" name="publisherDate"><br>
+        
+        <label for="infoLink">Link de Informações:</label><br>
+        <input type="text" id="infoLink" name="infoLink"><br>
+        
+        <label for="categories">Categorias:</label><br>
+        <input type="text" id="categories" name="categories"><br>
+        
+        <label for="ratingsCount">Número de Avaliações:</label><br>
+        <input type="number" id="ratingsCount" name="ratingsCount"><br>
+        
+        <input type="submit" value="Criar Livro">
+    </form>
+</body>
+</html>

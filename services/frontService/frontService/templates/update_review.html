@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Review</title>
+</head>
+<body>
+    <h2>Update Review</h2>
+    <form action="/review/update" method="POST">
+        <label for="userId">User ID:</label><br>
+        <input type="text" id="userId" name="userId" required><br>
+        
+        <label for="title">Title:</label><br>
+        <input type="text" id="title" name="title" required><br>
+        
+        <label for="score">Score:</label><br>
+        <input type="text" id="score" name="score" required><br>
+        
+        <label for="reviewSummary">Review Summary:</label><br>
+        <input type="text" id="reviewSummary" name="reviewSummary" required><br>
+        
+        <label for="reviewText">Review Text:</label><br>
+        <textarea id="reviewText" name="reviewText" required></textarea><br>
+        
+        <input type="submit" value="Update Review">
+    </form>
+</body>
+</html>

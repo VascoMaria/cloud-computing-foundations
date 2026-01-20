@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kompose.cmd: kompose -f docker-compose.yaml convert
+    kompose.version: 1.32.0 (765fde254)
+  labels:
+    io.kompose.service: booksservice
+  name: booksservice
+spec:
+  ports:
+    - name: "50051"
+      port: 50051
+      targetPort: 50051
+  selector:
+    io.kompose.service: booksservice
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: booksservice-prometheus
+spec:
+  ports:
+    - name: metrics
+      port: 10000
+      targetPort: 10000
+  selector:
+    io.kompose.service: booksservice

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Revisão</title>
+</head>
+<body>
+    <h2>Detalhes da Revisão</h2>
+    <ul>
+        <li><strong>ID:</strong> {{ review.id }}</li>
+        <li><strong>Título:</strong> {{ review.title }}</li>
+        <li><strong>Preço:</strong> {{ review.price }}</li>
+        <li><strong>ID do Usuário:</strong> {{ review.userId }}</li>
+        <li><strong>Nome do Perfil:</strong> {{ review.profileName }}</li>
+        <li><strong>Ajuda da Revisão:</strong> {{ review.reviewhelpfulness }}</li>
+        <li><strong>Pontuação:</strong> {{ review.score }}</li>
+        <li><strong>Data e Hora:</strong> {{ review.time }}</li>
+        <li><strong>Resumo da Revisão:</strong> {{ review.review_summary }}</li>
+        <li><strong>Texto da Revisão:</strong> {{ review.reviewText }}</li>
+    </ul>
+</body>
+</html>

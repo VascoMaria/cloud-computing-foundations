@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kompose.cmd: kompose -f docker-compose.yaml convert
+    kompose.version: 1.32.0 (765fde254)
+  labels:
+    io.kompose.service: usermanagement
+  name: usermanagement
+spec:
+  ports:
+    - name: "50053"
+      port: 50053
+      targetPort: 50053
+  selector:
+    io.kompose.service: usermanagement
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: usermanagement-prometheus
+spec:
+  ports:
+    - name: metrics
+      port: 10000
+      targetPort: 10000
+  selector:
+    io.kompose.service: usermanagement

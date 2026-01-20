@@ -1,0 +1,88 @@
+version: "3.3"
+services:
+
+    frontservice:
+        environment:
+            FRONTSERVICE_HOST: frontservice
+            BOOKSSERVICE_HOST: booksservice
+            REVIEWS_HOST: reviewsservice
+            
+        # DOCKER_BUILDKIT=1 docker build . -f frontService/Dockerfile \
+        #                   -t frontservice 
+        image: frontservice:v1
+        networks:
+            - microservices
+        ports:
+            - 50000:50000
+
+    booksservice:
+        environment:
+            FRONTSERVICE_HOST: frontservice
+            REVIEWS_HOST: reviewsservice
+            API_TOKEN: ${API_TOKEN}
+      
+        # DOCKER_BUILDKIT=1 docker build . -f booksService/Dockerfile \
+        #                   -t booksservice 
+        image: booksservice:v1
+        networks:
+            - microservices
+        ports:
+            - 50051:50051
+
+    reviewsservice:
+        environment:
+            FRONTSERVICE_HOST: frontservice
+            BOOKSSERVICE_HOST: booksservice
+            API_TOKEN: ${API_TOKEN}
+        # DOCKER_BUILDKIT=1 docker build . -f reviewsService/Dockerfile \
+        #                   -t reviewsservice 
+        image: reviewsservice:v1
+        networks:
+            - microservices
+        ports:
+            - 50052:50052
+    
+    recommendations:
+        environment:
+            RECOMMENDATIONS_HOST: recommendations
+            FRONTSERVICE_HOST: frontservice
+            BOOKSSERVICE_HOST: booksservice
+            API_TOKEN: ${API_TOKEN}
+        # DOCKER_BUILDKIT=1 docker build . -f recommendations/Dockerfile \
+        #                   -t recommendations 
+        image: recommendations:v1
+        networks:
+            - microservices
+        ports:
+            - 50055:50055
+
+    wishlistservice:
+        environment:
+            RECOMMENDATIONS_HOST: recommendations
+            FRONTSERVICE_HOST: frontservice
+            BOOKSSERVICE_HOST: booksservice
+            WISHLISTSERVICE_HOST: wishlistservice
+            API_TOKEN: ${API_TOKEN}
+        # DOCKER_BUILDKIT=1 docker build . -f WishlistService/Dockerfile \
+        #                   -t wishlistservice 
+        image: wishlistservice:v1
+        networks:
+            - microservices
+        ports:
+            - 50054:50054
+    
+    usermanagement:
+        environment:
+            FRONTSERVICE_HOST: frontservice
+            USERMANAGEMENT_HOST: usermanagement
+            API_TOKEN: ${API_TOKEN}
+        # DOCKER_BUILDKIT=1 docker build . -f userManagement/Dockerfile \
+        #                   -t userManagement 
+        image: usermanagement:v1
+        networks:
+            - microservices
+        ports:
+            - 50053:50053
+
+networks:
+    microservices:

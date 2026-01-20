@@ -1,0 +1,30 @@
+scrape_configs:
+    - job_name: 'prometheus'
+      scrape_interval: 5s
+      static_configs:
+        - targets: ['prometheus-svc:9090']
+  
+    - job_name: booksservice-prometheus
+      scrape_interval: 5s
+      static_configs:
+        - targets: ['booksservice-prometheus:10000']
+
+    - job_name: reviewsservice-prometheus
+      scrape_interval: 5s
+      static_configs:
+        - targets: ['reviewsservice-prometheus:10000']
+
+    - job_name: reccomendations-prometheus
+      scrape_interval: 5s
+      static_configs:
+        - targets: ['reccomendations-prometheus:10000']
+
+    - job_name: usermanagement-prometheus
+      scrape_interval: 5s
+      static_configs:
+        - targets: ['usermanagement-prometheus:10000']
+
+    - job_name: wishlistservice-prometheus
+      scrape_interval: 5s
+      static_configs:
+        - targets: ['wishlistservice-prometheus:10000']

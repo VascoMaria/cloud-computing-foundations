@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotas Disponíveis</title>
+</head>
+<body>
+    {% if session %}
+        <h1>Welcome {{session.userinfo.name}}!</h1>
+        <p><a href="/logout">Logout</a></p>
+    {% else %}
+        <h1>Welcome Guest</h1>
+        <p><a href="/login">Login</a></p>
+    {% endif %}
+
+    <h2>Rotas Disponíveis</h2>
+    <ul>
+        <li> /book/{title}</a> - Obter informações sobre um livro específico.</li>
+        <li> /book/create</a> - Página para criar um novo livro.</li>
+        <li> /book/update/string:book_title </a> - Atualizar informações de um livro.</li>
+        <li> /delete/{title}</a> - Excluir um livro.</li>
+        <li> /review/</a> - Página para pesquisa de revisões.</li>
+        <li> /review/create</a> - Criar uma nova revisão.</li>
+        <li> /review/delete</a> - Excluir uma revisão.</li>
+        <li> /review/update</a> - Actualizar uma revisão.</li>
+        <li> /user/</a> - Página para pesquisar um user.</li>
+        <li> /user/create</a> - Página para criar um user.</li>
+        <li> /user/update/</a> - Página para atualizar um user.</li>
+        <li> /user/delete/</a> - Página para eliminar um user.</li>
+        <li> /recommendations/{userId}</a> - Página para mostrar recomendações de um user.</li>
+        <li> /wishlist/{userId}</a> - Página para mostrar a wishlist de um user.</li>
+        <li> /wishlist/add/</a> - Página para mostrar adicionar um livro à wishlist de um user.</li>
+        <li> /wishlist/remove/</a> - Página para remover um livro da wishlist de um user.</li> 
+    </ul>
+
+    
+</body>
+</html>

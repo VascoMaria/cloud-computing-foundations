@@ -1,0 +1,43 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Env / secrets
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.csr
+*service-account*.json
+cloud-computing-*.json
+
+# Databases / local data
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Google Cloud / service accounts
+**/*service-account*.json
+**/*gcp*.json
+**/google-credentials*.json
+**/.gcloud/
